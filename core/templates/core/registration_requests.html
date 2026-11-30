@@ -1,8 +1,60 @@
 {% extends "core/base.html" %}
 {% load static %}
+
 {% block title %}Registration Requests | Hostel Management System{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{% static 'core/css/staff.css' %}">{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'core/css/staff.css' %}">
+{% endblock %}
+
 {% block content %}
-<section class="workflow-section"><div class="container"><div class="page-heading"><span class="eyebrow">RECTOR WORKSPACE</span><h1>Registration requests</h1><p>Review pending applications and approve or reject hostel admission.</p></div>
-<div class="record-list">{% for student in students %}<article class="record-card"><div class="record-header"><div><span class="muted">APPLICATION #{{ student.student_id }} · {{ student.submitted_at|date:"d M Y, h:i A" }}</span><h2>{{ student.full_name }}</h2><p>{{ student.email }} · {{ student.roll_number }}</p></div><span class="status-pill status-pending">Pending</span></div><a href="{% url 'review_registration' student.student_id %}" class="button button-primary">Review application</a></article>{% empty %}<div class="empty-state"><h2>No pending applications</h2><p>There are no registration requests waiting for review.</p></div>{% endfor %}</div></div></section>
+
+<section class="workflow-section">
+    <div class="container">
+        <div class="page-heading">
+            <span class="eyebrow">RECTOR WORKSPACE</span>
+            <h1>Registration requests</h1>
+            <p>
+                Review pending applications and approve or reject hostel admission.
+            </p>
+        </div>
+
+        <div class="record-list">
+            {% for student in students %}
+            <article class="record-card">
+                <div class="record-header">
+                    <div>
+                        <span class="muted">
+                            APPLICATION #{{ student.student_id }}
+                            · {{ student.submitted_at|date:"d M Y, h:i A" }}
+                        </span>
+
+                        <h2>{{ student.full_name }}</h2>
+
+                        <p>
+                            {{ student.email }} · {{ student.roll_number }}
+                        </p>
+                    </div>
+
+                    <span class="status-pill status-pending">
+                        Pending
+                    </span>
+                </div>
+
+                <a href="{% url 'review_registration' student.student_id %}" class="button button-primary">
+                    Review application
+                </a>
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <h2>No pending applications</h2>
+                <p>
+                    There are no registration requests waiting for review.
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 {% endblock %}

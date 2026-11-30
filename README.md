@@ -1,107 +1,195 @@
 # Hostel Management System
 
-A Django-based hostel administration portal for St. Xavier's Men's Hostel, Ahmedabad. The current portfolio MVP focuses on four prioritised workflows: room management and allocation, leave applications, complaint management and notices.
+A web-based hostel management application developed using
+Python, Django and MySQL for St. Xavier's Men's Hostel,
+Ahmedabad.
 
-## Implemented workflows
+The system provides separate interfaces for students,
+the Rector, the Assistant Rector and the administrator.
+It helps manage student registrations, room allocations,
+leave applications, complaints and hostel notices.
+
+## Features
 
 ### Student
-- View profile and current room/bed allocation.
-- Submit leave applications and track approval/rejection.
-- Submit complaints and read staff responses.
-- View active hostel notices.
+- Submit hostel registration applications.
+- View profile and room allocation details.
+- Submit leave applications and check their status.
+- Submit complaints and view staff responses.
+- View hostel notices.
 
 ### Rector
-- Review pending hostel registration applications and approve/reject them.
-- Add rooms, edit room capacity/status and mark unoccupied rooms under maintenance.
-- Allocate beds to active students with occupancy and duplicate-allocation checks.
-- Review and approve/reject leave applications.
-- Review complaints, update their status and respond.
-- Publish and deactivate notices.
+- Review and approve or reject student registrations.
+- Add and update hostel rooms.
+- Allocate rooms and beds to active students.
+- Review and process leave applications.
+- Manage student complaints and responses.
+- Publish and deactivate hostel notices.
 
 ### Assistant Rector
-- Publish and deactivate notices.
+- Publish and deactivate hostel notices.
 
-### Admin
-- Access the Django admin site using an Admin-role account.
-- Manage student/staff profiles and login accounts through the custom admin configuration.
+### Administrator
+- Manage user accounts and student/staff profiles
+  through the Django administration panel.
 
-## Screenshots
-
-The release ZIP includes screenshots captured from the running demo site by the GitHub Actions workflow. The captures include the public homepage, student dashboard, room management, leave workflows, complaints and notices.
-
-## Technology stack
+## Technology Stack
 
 - Python 3.14
 - Django 6.1
-- MySQL 8.4 and MySQL Connector/Python
-- HTML, page-specific CSS and JavaScript
+- MySQL 8.4
+- MySQL Connector/Python
+- HTML5
+- CSS3
+- JavaScript
 
-The frontend uses one shared base stylesheet and separate stylesheets for the homepage, authentication, student dashboard, room management, leave, complaints and notices. The old single stylesheet is retained as a legacy file but is no longer loaded by the base template.
+## Screenshots
 
-## Project structure
+### Homepage
+![Homepage](screenshots/01-homepage.png)
 
-~~~text
-accounts/             Custom User, Student and Staff models
-rooms/                Room inventory and allocation
-leave_management/     Student leave requests and Rector decisions
-complaints/           Student complaints and Rector responses
-notices/              Active notices and staff publishing/deactivation
-attendance/           Attendance model and Django admin
-fees/                 Fee models and Django admin
-core/                 Public pages, login, registration review and dashboard
-config/               Django settings and root URL configuration
-screenshots/          UI captures generated for the release archive
-~~~
+### Student Dashboard
+![Student Dashboard](screenshots/05-student-dashboard.png)
 
-## Setup (Windows PowerShell)
+### Room Management
+![Room Management](screenshots/09-room-management.png)
 
-1. Install Python 3.14 and MySQL Server 8.4.
-2. Open the project folder in PowerShell.
-3. Create and activate a virtual environment:
+### Leave Management
+![Leave Management](screenshots/10-rector-leave.png)
 
-~~~powershell
+### Complaint Management
+![Complaint Management](screenshots/11-rector-complaints.png)
+
+### Notice Management
+![Notice Management](screenshots/12-notice-management.png)
+
+## Project Structure
+
+```text
+hostel-management-system/
+│
+├── accounts/              # Users, students and staff
+├── rooms/                 # Room management and allocation
+├── attendance/            # Attendance models
+├── leave_management/      # Leave applications
+├── complaints/            # Complaint management
+├── notices/               # Hostel notices
+├── fees/                  # Fee models
+├── core/                  # Main pages and dashboards
+├── config/                # Django configuration
+│
+├── screenshots/           # Application screenshots
+├── scripts/               # Utility scripts
+├── .github/               # GitHub Actions workflow
+│
+├── .env.example
+├── .gitignore
+├── manage.py
+├── requirements.txt
+└── README.md
+```
+
+## Installation and Setup
+
+### Requirements
+
+- Python 3.14
+- MySQL Server 8.4
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/bhavesh-chandpa/hostel-management-system.git
+cd hostel-management-system
+```
+
+### 2. Create a virtual environment
+
+```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-~~~
+```
 
-4. Install dependencies:
+### 3. Install dependencies
 
-~~~powershell
+```powershell
 python -m pip install --upgrade pip
-pip install -r requirements.txt
-~~~
+python -m pip install -r requirements.txt
+```
 
-5. Create a MySQL database and a dedicated application user. Run this SQL as a MySQL administrator and choose your own secure password:
+### 4. Create the MySQL database
 
-~~~sql
-CREATE DATABASE hostel_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'hostel_app'@'localhost' IDENTIFIED BY 'choose-a-strong-password';
-GRANT ALL PRIVILEGES ON hostel_management.* TO 'hostel_app'@'localhost';
+Open MySQL Workbench and connect to your MySQL Server.
+
+Execute the following SQL as a MySQL administrator:
+
+```sql
+CREATE DATABASE hostel_management
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+CREATE USER 'hostel_app'@'127.0.0.1'
+IDENTIFIED BY 'choose-a-strong-password';
+
+GRANT ALL PRIVILEGES ON hostel_management.*
+TO 'hostel_app'@'127.0.0.1';
+
 FLUSH PRIVILEGES;
-~~~
+```
 
-6. Copy the environment template and edit the database credentials:
+Use your own secure database password.
 
-~~~powershell
+### 5. Configure environment variables
+
+Create your local environment file:
+
+```powershell
 Copy-Item .env.example .env
-~~~
+```
 
-Keep .env private. It is excluded by .gitignore.
+Open `.env` and update the database credentials and Django secret key.
 
-7. Apply migrations, optionally create demonstration records, and start the development server:
+Generate a secret key using:
 
-~~~powershell
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+Paste the generated value into `SECRET_KEY` in `.env`.
+
+The default MySQL port in `.env.example` is `3306`. Change `DB_PORT` to `3307` if your MySQL Server uses that port.
+
+Keep `.env` private. Do not upload it to GitHub.
+
+### 6. Apply database migrations
+
+```powershell
 python manage.py check
 python manage.py migrate
+```
+
+### 7. Add sample data
+
+To create demonstration accounts and sample records:
+
+```powershell
 python manage.py seed_demo
+```
+
+### 8. Run the application
+
+```powershell
 python manage.py runserver
-~~~
+```
 
-8. Open http://127.0.0.1:8000/.
+Open the application at:
 
-## Demonstration accounts
+http://127.0.0.1:8000/
 
-The seed_demo command creates the following accounts when they do not already exist:
+## Demo Accounts
+
+The following accounts are created by the `seed_demo` command.
 
 | Role | Username | Password |
 |---|---|---|
@@ -109,74 +197,25 @@ The seed_demo command creates the following accounts when they do not already ex
 | Assistant Rector | demo.assistant | DemoAssistant@123 |
 | Student | demo.student | DemoStudent@123 |
 
-The command also creates one active demo student, one pending applicant, room 101, a sample leave application, a sample complaint and a welcome notice. These credentials and records are for local demonstration only. Change or remove them before deployment.
+These credentials are intended for local demonstration only.
 
-## Admin account setup
+## Database
 
-First create a Staff profile in the Django shell, then create a superuser linked to that profile:
+The application uses a custom Django User model and MySQL tables for students, staff, rooms, room allocations, attendance, leave applications, complaints, notices, fee structures and payments.
 
-~~~powershell
-python manage.py shell
-~~~
+## Current Scope
 
-~~~python
-from django.utils import timezone
-from accounts.models import Staff, User
+The current application includes room management and allocation, leave management, complaint management and notices.
 
-admin_staff = Staff.objects.create(
-    full_name="Hostel Administrator",
-    email="admin@example.com",
-    phone_number="9000000000",
-    employee_number="ADMIN-001",
-    joining_date=timezone.localdate(),
-)
-User.objects.create_superuser(
-    username="hosteladmin",
-    password="Use-A-Strong-Password",
-    staff=admin_staff,
-)
-~~~
+Attendance and fee models are included, but their complete management workflows have not yet been implemented.
 
-The Admin role can access /admin/. Rector and Assistant Rector accounts do not receive Django admin access by default.
+## Future Improvements
 
-## Automated checks
-
-The repository includes a GitHub Actions workflow for Django system checks, migration consistency and tests. Local tests can be run using SQLite without touching the MySQL database by setting temporary PowerShell environment variables:
-
-~~~powershell
-$env:DB_ENGINE = "django.db.backends.sqlite3"
-$env:DB_NAME = "test_hostel.sqlite3"
-$env:SECRET_KEY = "local-test-secret"
-python manage.py check
-python manage.py makemigrations --check --dry-run
-python manage.py test
-~~~
-
-Remove the temporary overrides to return to MySQL:
-
-~~~powershell
-Remove-Item Env:DB_ENGINE
-Remove-Item Env:DB_NAME
-Remove-Item Env:SECRET_KEY
-~~~
-
-## Database design
-
-The custom authentication model is accounts.User, mapped to login_table. Set AUTH_USER_MODEL before the initial migrations are applied to a fresh database. Do not retrofit it into a database that has already been migrated with Django's default user model.
-
-The approved business table naming is retained: student_table, staff_table, login_table, room_table, room_allocation_table, attendance_table, leave_table, complaint_table, notice_table, fee_structure_table and payment_table.
-
-Room-change request attributes are held on the existing room allocation entity; no additional business table is introduced.
-
-## MVP boundaries
-
-The selected MVP implements room management/allocation, leave management, complaint management and notices, together with student registration review and the student dashboard.
-
-The following remain outside the selected MVP and should not be represented as completed: room-change request workflow, attendance entry, fee collection/payment gateway, downloadable receipts, email delivery and a complete granular permissions editor. The attendance and fee models/admin registrations are retained in the project.
-
-Student registration is visitor-accessible. A Rector reviews applications; a login account is created only after approval. Notices are deactivated rather than permanently deleted.
-
-This is an academic/portfolio project for local demonstration, not a production deployment. Review security settings, secret handling, backups, database permissions, HTTPS, logging and deployment configuration before public hosting.
+- Attendance management.
+- Fee collection and payment records.
+- Downloadable payment receipts.
+- Email notifications.
+- Room-change request workflow.
 
 ## Repository
 
