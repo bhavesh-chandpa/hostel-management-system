@@ -1,143 +1,119 @@
 {% extends "core/base.html" %}
 {% load static %}
+
 {% block title %}Review Application | Hostel Management System{% endblock %}
+
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'core/css/auth.css' %}">{% endblock %}
+<link rel="stylesheet" href="{% static 'core/css/auth.css' %}">
+{% endblock %}
+
 {% block content %}
+
 <section class="auth-section">
-    <div class="auth-card auth-card-wide"><span class="eyebrow">RECTOR WORKSPACE · APPLICATION #{{ student.student_id
-            }}</span>
+    <div class="auth-card auth-card-wide">
+
+        <span class="eyebrow">
+            RECTOR WORKSPACE · APPLICATION #{{ student.student_id }}
+        </span>
+
         <h1>Review student application</h1>
+
         <div class="details-grid">
-            <div><span>Full name</span><strong>{{ student.full_name }}</strong></div>
-            <div><span>Email</span><strong>{{ student.email }}</strong></div>
-            <div><span>Phone</span><strong>{{ student.phone_number }}</strong></div>
-            <div><span>Date of birth</span><strong>{{ student.date_of_birth|date:"d M Y" }}</strong></div>
-            <div><span>Roll number</span><strong>{{ student.roll_number }}</strong></div>
-            <div><span>Degree</span><strong>{{ student.degree }}</strong></div>
-            <div><span>Year of study</span><strong>{{ student.year_of_study }}</strong></div>
-            <div><span>Guardian contact</span><strong>{{ student.guardian_contact }}</strong></div>
-            <div class="full-span"><span>Home address</span><strong>{{ student.home_address }}</strong></div>
+            <div>
+                <span>Full name</span>
+                <strong>{{ student.full_name }}</strong>
+            </div>
+
+            <div>
+                <span>Email</span>
+                <strong>{{ student.email }}</strong>
+            </div>
+
+            <div>
+                <span>Phone</span>
+                <strong>{{ student.phone_number }}</strong>
+            </div>
+
+            <div>
+                <span>Date of birth</span>
+                <strong>{{ student.date_of_birth|date:"d M Y" }}</strong>
+            </div>
+
+            <div>
+                <span>Roll number</span>
+                <strong>{{ student.roll_number }}</strong>
+            </div>
+
+            <div>
+                <span>Degree</span>
+                <strong>{{ student.degree }}</strong>
+            </div>
+
+            <div>
+                <span>Year of study</span>
+                <strong>{{ student.year_of_study }}</strong>
+            </div>
+
+            <div>
+                <span>Guardian contact</span>
+                <strong>{{ student.guardian_contact }}</strong>
+            </div>
+
+            <div class="full-span">
+                <span>Home address</span>
+                <strong>{{ student.home_address }}</strong>
+            </div>
         </div>
+
         <hr>
+
         <h2 class="form-section-title">Application decision</h2>
-        <form method="post" class="form-stack" novalidate>{% csrf_token %}{% if form.non_field_errors %}<div
-                class="form-errors">{{ form.non_field_errors }}</div>{% endif %}{% for field in form %}<div
-                class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if
-                field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}{% for error in
-                field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button
-                type="submit" class="button button-primary button-wide
-{% extends " core/base.html" %} {% load static %} {% block title %}Review Application | Hostel Management System{%
-                endblock %} {% block page_css %} <link rel="stylesheet" href="{% static 'core/css/auth.css' %}">
-                {% endblock %}
 
-                {% block content %}
+        <form method="post" class="form-stack" novalidate>
+            {% csrf_token %}
 
-                <section class="auth-section">
-                    <div class="auth-card auth-card-wide">
-                        <span class="eyebrow">
-                            RECTOR WORKSPACE · APPLICATION #{{ student.student_id }}
-                        </span>
+            {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
 
-                        <h1>Review student application</h1>
+            {% for field in form %}
+            <div class="form-field">
 
-                        <div class="details-grid">
-                            <div>
-                                <span>Full name</span>
-                                <strong>{{ student.full_name }}</strong>
-                            </div>
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
 
-                            <div>
-                                <span>Email</span>
-                                <strong>{{ student.email }}</strong>
-                            </div>
+                {{ field }}
 
-                            <div>
-                                <span>Phone</span>
-                                <strong>{{ student.phone_number }}</strong>
-                            </div>
+                {% if field.help_text %}
+                <small class="help-text">
+                    {{ field.help_text }}
+                </small>
+                {% endif %}
 
-                            <div>
-                                <span>Date of birth</span>
-                                <strong>{{ student.date_of_birth|date:"d M Y" }}</strong>
-                            </div>
+                {% for error in field.errors %}
+                <small class="field-error">
+                    {{ error }}
+                </small>
+                {% endfor %}
 
-                            <div>
-                                <span>Roll number</span>
-                                <strong>{{ student.roll_number }}</strong>
-                            </div>
+            </div>
+            {% endfor %}
 
-                            <div>
-                                <span>Degree</span>
-                                <strong>{{ student.degree }}</strong>
-                            </div>
+            <button type="submit" class="button button-primary button-wide">
+                Submit decision
+            </button>
+        </form>
 
-                            <div>
-                                <span>Year of study</span>
-                                <strong>{{ student.year_of_study }}</strong>
-                            </div>
+        <p class="auth-footnote">
+            <a href="{% url 'registration_requests' %}">
+                ← Back to registration requests
+            </a>
+        </p>
 
-                            <div>
-                                <span>Guardian contact</span>
-                                <strong>{{ student.guardian_contact }}</strong>
-                            </div>
-
-                            <div class="full-span">
-                                <span>Home address</span>
-                                <strong>{{ student.home_address }}</strong>
-                            </div>
-                        </div>
-
-                        <hr>
-
-                        <h2 class="form-section-title">Application decision</h2>
-
-                        <form method="post" class="form-stack" novalidate>
-                            {% csrf_token %}
-
-                            {% if form.non_field_errors %}
-                            <div class="form-errors">
-                                {{ form.non_field_errors }}
-                            </div>
-                            {% endif %}
-
-                            {% for field in form %}
-                            <div class="form-field">
-                                <label for="{{ field.id_for_label }}">
-                                    {{ field.label }}
-                                </label>
-
-                                {{ field }}
-
-                                {% if field.help_text %}
-                                <small class="help-text">
-                                    {{ field.help_text }}
-                                </small>
-                                {% endif %}
-
-                                {% for error in field.errors %}
-                                <small class="field-error">{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                            {% endfor %}
-
-                            <button type="submit" class="button button-primary button-wide">
-                                Submit decision
-                            </button>
-                        </form>
-
-                        <p class="auth-footnote">
-                            <a href="{% url 'registration_requests' %}">
-                                ← Back to registration requests
-                            </a>
-                        </p>
-                    </div>
-                </section>
-
-                {% endblock %}
-                ">Submit decision
-            </button></form>
-        <p class="auth-footnote"><a href="{% url 'registration_requests' %}">← Back to registration requests</a></p>
     </div>
 </section>
+
 {% endblock %}
